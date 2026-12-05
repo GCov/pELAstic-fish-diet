@@ -1,0 +1,52 @@
+sample_ID,vial_ID,initial_weight,prey_type,final_weight
+378_BB_1,IH,8.4335,"Insect - mayfly (order Ephemeroptera, family Ephemeridae)",8.4387
+378_BB_1,GQ,24.209,Unidentifiable,NA
+378_BB_1,GR,25.348,Insect - chironomid (order Diptera family Chironomidae),25.351
+378_BB_1,GS,24.2343,Insect - dragonfly (order Odonata family Gomphidae),24.2482
+F25_L378_BB_GIT_1,HA,15.1836,Unknown Fish,15.6764
+F25_L378_BB_GIT_1,HB,15.1019,Unidentifiable ,15.1817
+F25_L378_BB_GIT_1,HC,15.2131, Zooplankton - Bosminidae,15.2013
+F25_L378_BB_GIT_1,HD,15.1442,Unknown fish piece,15.1514
+F25_L378_BB_GIT_1,HE,15.2302,Worm - Nematoda,15.2311
+F25_L378_BB_GIT_1,HF,15.1669,Zooplankton - Chydoridae,15.1669
+F25_L378_BB_GIT_1,HG,15.1035,Zooplankton - Calanoida,15.1043
+2025_378_BB_2,HI,15.1853,Zooplankton - Cyclopoida,15.1854
+2025_378_BB_2,JA,21.7898,Fish - Blacknose Shiner,21.9896
+2025_378_BB_2,JB,15.2019,Worm - Nematoda,15.2025
+2025_378_BB_2,JC,15.1298,Zooplankton - Bosminidae,15.13
+2025_378_BB_2,JD,15.0964,Unknown invertebrate ,15.1014
+2025_378_BB_2,JE,15.1869,Unknown fish pieces,15.1903
+2025_378_BB_2,JF,15.0969,Unidentifiable,15.2101
+2025_378_BB_2,JG,15.1942,Crusacean - Crayfish spp.,15.1993
+2025_378_BB_2,JH,15.1684,Zooplankton - Chydoridae,15.1689
+2025_378_BB_2,QD,15.1135,Insect - Zygoptera ,15.1116
+2025_378_BB_2,QE,15.1841,Hemiptera,15.1857
+2025_378_BB_2,QF,15.1762,Unknown Zooplankton,15.1769
+2025_378_BB_2,QG,15.1398,Insect - Odonata,15.1434
+2025_378_BB_2,QH,15.1558,Worm - Tapeworm,15.1804
+2025_378_BB_2,PL,15.2139,Other Worm,15.2149
+F25_L378_BB_GIT_3,AA,15.2007,Unidentifiable ,15.2107
+F25_L378_BB_GIT_3,AB,15.1426,Worm - Nematoda,15.1445
+F25_L378_BB_GIT_3,AC,15.2022,Insect - Chaoboridae,15.2023
+F25_L378_BB_GIT_3,AD,15.177,Zooplankton - Chydoridae,15.177
+F25_L378_BB_GIT_3,AE,15.1477,Unknown invertebrate ,15.1483
+F25_L378_BB_GIT_4,AF,15.1753,Crusacean - Crayfish spp.,15.2768
+F25_L378_BB_GIT_4,AG,15.1533,Zooplankton - Bosminidae,15.1633
+F25_L378_BB_GIT_4,AH,15.142,Worm - Nematoda,15.1431
+F25_L378_BB_GIT_4,AI,15.1691,Unidentifiable,15.2503
+F25_L378_BB_GIT_4,AJ,21.968,Fish - yellow perch,24.2169
+F25_L378_BB_GIT_3,AK,21.8332,Fish - Dace spp,22.4809
+F25_L378_BB_GIT_3,AL,22.1896,Insect - dragonfly (order Odonata family Macromiidae),22.3194
+F25_L378_BB_GIT_4,AM,21.2439,Unknown Fish,21.7387
+F25_L378_BB_GIT_5,AN,21.9409,Fish - Shiner spp.,22.5761
+F25_L378_BB_GIT_4,BA,13.5539,Insect - Chaoboridae,13.5544
+F25_L378_BB_GIT_4,BB,13.2172,Zooplankton - Chydoridae,13.2177
+F25_L378_BB_GIT_4,BC,13.2149,Zooplankton - Calanoida,13.215
+F25_L378_BB_GIT_4,BD,13.7126,Unkown Zooplankton,13.7126
+F25_L378_BB_GIT_4,BE,13.7393,Insect - chironomid (order Diptera family Chironomidae),13.7397
+F25_L378_BB_GIT_5,CA,13.6644,Unidentifiable ,13.7715
+F25_L378_BB_GIT_5,CB,13.6317,Worm - Nematoda,13.6331
+F25_L378_BB_GIT_5,CC,22.1628,Fish - yellow perch,23.4535
+F25_L378_BB_GIT_5,CD,21.9054,Unknown Fish,22.1064
+F25_L378_BB_GIT_5,DA,13.6991,Zooplankton - Chydoridae,13.6992
+F25_L378_BB_GIT_5,DB,13.3109,Zooplankton - Bosminidae,13.3121
