@@ -1,1 +1,81 @@
-taxon,order,family,species
+taxon,new_name,class,order,family,genus,species
+Unknown,Unidentified,NA,NA,NA,NA,NA
+Unknown invertebrate pieces,Unidentified Invertebrate Parts,Insecta,NA,NA,NA,NA
+Unknown invertebrates,Unidentified Invertebrate Parts,Insecta,NA,NA,NA,NA
+Unknown fish pieces,Unidentified Fish Parts,Actinopterygii,NA,NA,NA,NA
+Other invertebrate,Unidentified Invertebrate,Insecta,NA,NA,NA,NA
+Insect - caddisfly (order Trichoptera),Trichoptera,Insecta,Trichoptera,NA,NA,NA
+"Insect - caddisfly (order Trichoptera, family Glossosomatidae)",Glossosomatidae,Insecta,Trichoptera,Glossosomatidae,NA,NA
+Insect - caddisfly (order Trichoptera family Phyrganeidae),Phyrganeidae,Insecta,Trichoptera,Phyrganeidae,NA,NA
+Insect - caddisfly (order Trichoptera family Polycentropodidae ),Polycentropodidae,Insecta,Trichoptera,Polycentropodidae,NA,NA
+Insect - fly (order Diptera),Diptera,Insecta,Diptera,NA,NA,NA
+Insect - chaborus spp (order Diptera family Chaoboridae),Chaoborus,Insecta,Diptera,Chaoboridae,Chaoborus,NA
+Insect - chironomid (order Diptera family Chironomidae),Chironomidae,Insecta,Diptera,Chironomidae,NA,NA
+Insect - drobsonfly (order Megaloptera family Corydalidae),Corydalidae,Insecta,Megaloptera,Corydalidae,NA,NA
+Insect - drobsonfly (order Megaloptera family Sialidae),Sialidae,Insecta,Megaloptera,Sialidae,NA,NA
+Insect - dragonfly (order Odonata),Odonata,Insecta,Odonata,NA,NA,NA
+Insect - dragonfly (order Odonata suborder Anioptera),Anisoptera,Insecta,Odonata,NA,NA,NA
+Insect - dragonfly (order Odonata family Aeshnidae),Aeshnidae,Insecta,Odonata,Aeshnidae,NA,NA
+Insect - dragonfly (order Odonata family Corduliidae),Corduliidae,Insecta,Odonata,Corduliidae,NA,NA
+Insect - dragonfly (order Odonata family Gomphidae),Gomphidae,Insecta,Odonata,Gomphidae,NA,NA
+Insect - dragonfly (order Odonata family Libellulidae),Libellulidae,Insecta,Odonata,Libellulidae,NA,NA
+Insect - dragonfly (order Odonata family Macromiidae),Macromiidae,Insecta,Odonata,Macromiidae,NA,NA
+Insect - dragonfly (order Odonata suborder Zygoptera),Zygoptera,Insecta,Odonata,NA,NA,NA
+Insect - order Odonata family Coenagrionidae,Coenagrionidae,Insecta,Odonata,Coenagrionidae,NA,NA
+Insect - Hemiptera,Hemiptera,Insecta,Hemiptera,NA,NA,NA
+Insect - giant water bug (order Hemiptera family Belostomatidae),Belostomatidae,Insecta,Hemiptera,Belostomatidae,NA,NA
+Insect - greater water boatmen (order Hemiptera),Corixidae,Insecta,Hemiptera,Corixidae,NA,NA
+Insect - greater water boatmen (order Hemiptera family Corixidae),Corixidae,Insecta,Hemiptera,Corixidae,NA,NA
+Insect - water strider (order Hemiptera family Gerridae),Gerridae,Insecta,Hemiptera,Gerridae,NA,NA
+Insect - water scorpion (order Hemiptera family Nepidae),Nepidae,Insecta,Hemiptera,Nepidae,NA,NA
+Insect - back-swimmer (order Hemiptera family Notocenctidae),Notocenctidae,Insecta,Hemiptera,Notonectidae,NA,NA
+Insect - mayfly (order Ephemeroptera),Ephemeroptera,Insecta,Ephemeroptera,Baetidae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Baetidae)",Baetidae,Insecta,Ephemeroptera,Caenidae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Caenidae)",Caenidae,Insecta,Ephemeroptera,Ephemerellidae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Ephemerellidae)",Ephemerellidae,Insecta,Ephemeroptera,Heptageniidae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Heptageniidae)",Heptageniidae,Insecta,Ephemeroptera,Ephemeridae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Ephemeridae)",Ephemeridae,Insecta,Ephemeroptera,Leptophlebiidae,NA,NA
+"Insect - mayfly (order Ephemeroptera, family Leptophlebiidae)",Leptophlebiidae,Insecta,Ephemeroptera,Leptophlebiidae,NA,NA
+"Insect - aquatic beetle (order Coleoptera, family Gyrinidae)",Gyrinidae,Insecta,Coleoptera,Gyrinidae,NA,NA
+Mites - hydrachnida spp.,Mites,Arachnida,Trombidiformes,NA,NA,NA
+Other fish,Other Fish,Actinopterygii,NA,NA,NA,NA
+Fish - blacknose shiner,Blacknose Shiner,Actinopterygii,Cypriniformes,Leuciscidae,Notropis,Notropis hetreolepsis
+Fish - dace spp,Dace,Actinopterygii,Cypriniformes,Leuciscidae,NA,NA
+Fish - fathead minnow,Fathead Minnow,Actinopterygii,Cypriniformes,Leuciscidae,Pimephales,Pimephales promelas
+Fish - lake trout,Lake Trout,Actinopterygii,Salmnoniformes,Salmonidae,Salvelinus,Salvelinus namaycush
+Fish - shiner spp,Shiner,Actinopterygii,Cypriniformes,Leuciscidae,NA,NA
+Fish - stickleback,Stickleback,Actinopterygii,Perciformes,Gasterosteidae,NA,NA
+Fish - white sucker,White Sucker,Actinopterygii,Cypriniformes,Catostomidae,Catostomus,Catostomus commmersonii
+Fish - sculpin,Sculpin,Actinopterygii,Perciformes,Cottidae,Cottus,Cottus cognatus
+Fish - whitefish,Whitefish,Actinopterygii,Salmoniformes,Salmonidae,NA,NA
+Fish - yellow perch,Yellow Perch,Actinopterygii,Perciformes,Percidae,Perca,Perca flavescens
+Other crustacean,Crustacean,NA,NA,NA,NA,NA
+Crustacean - amphipod spp,Amphipod,Malacostraca,Amphipoda,NA,NA,NA
+Crustacean - crayfish spp,Crayfish,Malacostraca,Decapoda,Cambaridae,NA,NA
+Crustacean - mysis,Mysis,Malacostraca,Mysida,Mysidae,Mysis,NA
+Other mollusc,Other Mussel,Bivalvia,NA,NA,NA,NA
+Mollusc - mussel spp,Mussel,Bivalvia,NA,NA,NA,NA
+Mollusc - snail spp,Snail,Gastropoda,NA,NA,NA,NA
+Other worm,Other Worm,NA,NA,NA,NA,NA
+Worm - aquatic (order Oligochaeta),Oligochaeta,Clitellata,NA,NA,NA,NA
+Worm - leech (Hirudinea),Hirudinea,Clitellata,NA,NA,NA,NA
+Worm - tapeworm,Tapeworm,Cestoda,NA,NA,NA,NA
+Worm - nematode,Nematode,NA,NA,NA,NA,NA
+Other plant,Other Plant,NA,NA,NA,NA,NA
+Plant - aquatic,Aquatic Plant,NA,NA,NA,NA,NA
+Plant - terrestrial,Terrestrial Plant,NA,NA,NA,NA,NA
+Plant - wood,Wood,NA,NA,NA,NA,NA
+Unknown Zooplankton,Unidentified Zooplankton,NA,NA,NA,NA,NA
+Zooplankton - superorder Cladocera,Cladocera,Branchiopoda,NA,NA,NA,NA
+Zooplankton - superorder Cladocera family Leptoriidae,Leptoriidae,Branchiopoda,Haplopoda,Leptodoridae,Leptodora,NA
+Zooplankton - superorder Cladocera family Holopediidae,Holopediidae,Branchiopoda,Ctenopoda,Holopediidae,Holopedium,NA
+Zooplankton - superorder Cladocera family Bosminidae,Bosminidae,Branchiopoda,Anomopoda,Bosminidae,NA,NA
+Zooplankton - superorder Cladocera family Chydoridae,Chydoridae,Branchiopoda,Anomopoda,Chydoridae,NA,NA
+Zooplankton - superorder Cladocera family Daphiniidae,Daphiniidae,Branchiopoda,Anomopoda,Daphniidae,NA,NA
+Zooplankton - superorder Cladocera family Sididae,Sididae,Branchiopoda,Ctenopoda,Sidiae,NA,NA
+Zooplankton - superorder Cladocera family Macrothricidae,Macrothricidae,Branchiopoda,Anomopoda,Macrothricidae,NA,NA
+Zooplankton - superorder Copepoda,Copepoda,Copepoda,NA,NA,NA,NA
+Zooplankton - order Calanoida,Calanoida,Copepoda,Calanoida,NA,NA,NA
+Zooplankton - order Cyclopoida,Cyclopoida,Copepoda,Cyclopoida,NA,NA,NA
+Zooplankton - order Cyclopoida family Temoridae,Temoridae,Copepoda,Calanoida,Temoridae,NA,NA
+Zooplankton - order Cyclopoida family Cyclopidae,Cyclopidae,Copepoda,Cyclopoida,Cyclopidae,NA,NA
