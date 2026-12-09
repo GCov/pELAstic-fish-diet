@@ -159,12 +159,12 @@ unique(PD_counts_long_trimmed$family)
 # Make a summary plot by order
 
 PD_counts_order <- 
-  PD_counts_long_trimmed |> 
-  group_by(lake, species.x, sample_ID, order) |> 
+  PD_counts_long2 |> 
+  group_by(lake, sample_ID, new_name) |> 
   summarize(count = sum(count)) |> 
   ungroup()
 
-tiff(filename = "PD Diet - Count by Order.tiff",
+tiff(filename = "PD Diet - Count by Group.tiff",
      width = 18,
      height = 8,
      units = "cm",
@@ -173,15 +173,17 @@ tiff(filename = "PD Diet - Count by Order.tiff",
 ggplot(PD_counts_order,
        aes(x = sample_ID,
            y = count,
-           fill = order)) +
+           fill = new_name)) +
   geom_col(colour = "black",
            width = 0.75,
            linewidth = 0.2) +
   labs(x = "Sample",
-       y = "Weight (g)") +
+       y = "Number of Individuals") +
   scale_fill_viridis_d(option = "turbo",
                        name = "Order") +
-  scale_y_continuous(expand = c(0, 0.05)) +
+  scale_y_continuous(expand = c(0, 1)) +
+  facet_wrap(~ lake,
+             scales = "free_x") +
   theme1 +
   theme(axis.text.x = element_blank())
 
