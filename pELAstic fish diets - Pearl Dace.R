@@ -6,20 +6,42 @@ library(readr)
 # Helper code ####
 
 theme1 <-
-  theme_bw() +
+  theme_classic(base_size = 12, base_family = "serif") +
   theme(
-    panel.spacing = unit(1, "lines"),
-    text = element_text(size = 8,
-                        family = "serif"),
-    axis.text = element_text(size = 8),
+    # Background
+    plot.background = element_rect(fill = "white", colour = NA),
+    panel.background = element_blank(),
+    
+    # Axes
+    axis.line = element_line(colour = "grey30", linewidth = 0.5),
+    axis.text = element_text(size = 11, colour = "grey20"),
+    axis.title = element_text(size = 12, colour = "grey10"),
+    axis.ticks = element_line(colour = "grey30", linewidth = 0.4),
+    axis.ticks.length = unit(0.15, "cm"),
+    
+    # Facets
     strip.background = element_blank(),
-    strip.text = element_text(size = 9),
-    legend.text = element_text(size = 8),
-    panel.grid = element_blank(),
-    legend.key.size = unit(0.4, "cm"),
-    legend.spacing = unit(0, "cm"),
-    legend.title = element_text(size = 9)
-  )  # for plotting
+    strip.text = element_text(size = 12, face = "bold"),
+    panel.spacing = unit(1.2, "lines"),
+    
+    # Legend
+    legend.background = element_blank(),
+    legend.key = element_blank(),
+    legend.text = element_text(size = 11),
+    legend.title = element_text(size = 11, face = "bold"),
+    legend.key.size = unit(0.45, "cm"),
+    legend.spacing = unit(0.3, "cm"),
+    
+    # Titles
+    plot.title = element_text(size = 14, face = "bold",
+                              margin = margin(b = 8)),
+    plot.subtitle = element_text(size = 11, colour = "grey30",
+                                 margin = margin(b = 10)),
+    plot.caption = element_text(size = 9, colour = "grey40"),
+    
+    # Margins
+    plot.margin = margin(10, 12, 10, 10)
+  )
 
 # Load data ####
 
@@ -165,8 +187,8 @@ PD_counts_order <-
   ungroup()
 
 tiff(filename = "PD Diet - Count by Group.tiff",
-     width = 18,
-     height = 8,
+     width = 16.5,
+     height = 12,
      units = "cm",
      res = 300)
 
@@ -175,7 +197,6 @@ ggplot(PD_counts_order,
            y = count,
            fill = new_name)) +
   geom_col(colour = "black",
-           width = 0.75,
            linewidth = 0.2) +
   labs(x = "Sample",
        y = "Number of Individuals") +

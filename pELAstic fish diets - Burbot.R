@@ -6,20 +6,42 @@ library(readr)
 # Helper code ####
 
 theme1 <-
-  theme_bw() +
+  theme_classic(base_size = 12, base_family = "serif") +
   theme(
-    panel.spacing = unit(1, "lines"),
-    text = element_text(size = 8,
-                        family = "serif"),
-    axis.text = element_text(size = 8),
+    # Background
+    plot.background = element_rect(fill = "white", colour = NA),
+    panel.background = element_blank(),
+    
+    # Axes
+    axis.line = element_line(colour = "grey30", linewidth = 0.5),
+    axis.text = element_text(size = 11, colour = "grey20"),
+    axis.title = element_text(size = 12, colour = "grey10"),
+    axis.ticks = element_line(colour = "grey30", linewidth = 0.4),
+    axis.ticks.length = unit(0.15, "cm"),
+    
+    # Facets
     strip.background = element_blank(),
-    strip.text = element_text(size = 9),
-    legend.text = element_text(size = 8),
-    panel.grid = element_blank(),
-    legend.key.size = unit(0.4, "cm"),
-    legend.spacing = unit(0, "cm"),
-    legend.title = element_text(size = 9)
-  )  # for plotting
+    strip.text = element_text(size = 12, face = "bold"),
+    panel.spacing = unit(1.2, "lines"),
+    
+    # Legend
+    legend.background = element_blank(),
+    legend.key = element_blank(),
+    legend.text = element_text(size = 11),
+    legend.title = element_text(size = 11, face = "bold"),
+    legend.key.size = unit(0.45, "cm"),
+    legend.spacing = unit(0.3, "cm"),
+    
+    # Titles
+    plot.title = element_text(size = 14, face = "bold",
+                              margin = margin(b = 8)),
+    plot.subtitle = element_text(size = 11, colour = "grey30",
+                                 margin = margin(b = 10)),
+    plot.caption = element_text(size = 9, colour = "grey40"),
+    
+    # Margins
+    plot.margin = margin(10, 12, 10, 10)
+  )
 
 # Load data ####
 
@@ -41,31 +63,31 @@ burbot_zoop_weights <- read_csv("burbot_diet_zoop_weights.csv")
 
 burbot_invert_counts2 <-
   burbot_invert_counts |> 
-  select(!where(is.logical)) |> 
-  mutate(across(`Unknown fish pieces`:`Worm - nematode`, 
-                ~ replace_na(., 0)))
+  select(lake:PIT | 
+           (c(`Unknown`:`Plant - wood`) & 
+              where(~ any(!is.na(.x) & .x != 0))))
 
 
 burbot_zoop_counts2 <-
   burbot_zoop_counts |> 
-  select(!where(is.logical)) |> 
-  mutate(across(`Unknown Zooplankton`:`Zooplankton - order Cyclopoida`, 
-                ~ replace_na(., 0)))
+  select(lake:PIT | 
+           (c(`Unknown Zooplankton`:`Zooplankton - order Cyclopoida family Cyclopidae`) & 
+              where(~ any(!is.na(.x) & .x != 0))))
 
 # Weights
 
 burbot_invert_weights2 <-
   burbot_invert_weights |> 
-  select(!where(is.logical)) |> 
-  mutate(across(`Unknown`:`Worm - nematode`, 
-                ~ replace_na(., 0)))
+  select(lake:PIT | 
+           (c(`Unknown`:`Plant - wood`) & 
+              where(~ any(!is.na(.x) & .x != 0))))
 
 
 burbot_zoop_weights2 <-
   burbot_zoop_weights |> 
-  select(!where(is.logical)) |> 
-  mutate(across(`Unknown Zooplankton`:`Zooplankton - order Cyclopoida`, 
-                ~ replace_na(., 0)))
+  select(lake:PIT | 
+           (c(`Unknown Zooplankton`:`Zooplankton - order Cyclopoida family Cyclopidae`) & 
+              where(~ any(!is.na(.x) & .x != 0))))
 
 
 ## STEP TWO: Put counts and weights into long form ####
@@ -102,9 +124,13 @@ burbot_counts_long <-
   rbind(burbot_invert_counts_long,
         burbot_zoop_counts_long)
 
+burbot_counts_long$count[is.na(burbot_counts_long$count)] <- 0
+
 burbot_weights_long <-
   rbind(burbot_invert_weights_long,
         burbot_zoop_weights_long)
+
+burbot_weights_long$weight[is.na(burbot_weights_long$weight)] <- 0
 
 ## STEP FOUR: Join in taxonomic data ####
 
@@ -169,8 +195,8 @@ burbot_weights_order <-
   ungroup()
 
 tiff(filename = "Burbot Diet - Biomass by Order.tiff",
-     width = 18,
-     height = 8,
+     width = 16.5,
+     height = 12,
      units = "cm",
      res = 300)
 
@@ -179,8 +205,8 @@ ggplot(burbot_weights_order,
            y = weight,
            fill = order)) +
   geom_col(colour = "black",
-           width = 0.75,
            linewidth = 0.2) +
+  ggtitle(label = "L378 Burbot - 2025") +
   labs(x = "Sample",
        y = "Weight (g)") +
   scale_fill_viridis_d(option = "turbo",
@@ -190,3 +216,20 @@ ggplot(burbot_weights_order,
   theme(axis.text.x = element_blank())
 
 dev.off()
+
+# Plot by name as well
+
+ggplot(burbot_weights_long_trimmed,
+       aes(x = sample_ID,
+           y = weight,
+           fill = new_name)) +
+  geom_col(colour = "black",
+           linewidth = 0.2) +
+  ggtitle(label = "L378 Burbot - 2025") +
+  labs(x = "Sample",
+       y = "Weight (g)") +
+  scale_fill_viridis_d(option = "turbo",
+                       name = "Order") +
+  scale_y_continuous(expand = c(0, 0.05)) +
+  theme1 +
+  theme(axis.text.x = element_blank())
