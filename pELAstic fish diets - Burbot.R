@@ -164,72 +164,124 @@ burbot_weights_long2 <-
 
 ### Counts ####
 
-unique(burbot_weights_long2$taxon)
+unique(burbot_counts_long2$new_name)
+unique(burbot_counts_long2$class)
+unique(burbot_counts_long2$order)
+unique(burbot_counts_long2$family)
+
+# Drop unknowns and parasites material
+
+burbot_counts_long_trimmed <-
+  burbot_counts_long2 |> 
+  filter(new_name != "Unidentified Fish Parts" &
+           new_name != "Other Worm" &
+           new_name != "Tapeworm" &
+           new_name != "Nematode" &
+           new_name != "Unidentified Zooplankton")
+
+unique(burbot_counts_long_trimmed$new_name)
+unique(burbot_counts_long_trimmed$class)
+unique(burbot_counts_long_trimmed$order)
+unique(burbot_counts_long_trimmed$family)
+
+# Make a summary plot
+
+tiff(filename = "Burbot Diet - Counts.tiff",
+     width = 18,
+     height = 17,
+     units = "cm",
+     res = 300)
+
+ggplot(burbot_counts_long_trimmed, 
+       aes(x = sample_ID, 
+           y = count, 
+           fill = order)) +
+  geom_col(colour = "black",
+           linewidth = 0.2) +
+  ggtitle(label = "L378 Burbot - 2025\nCount Data") +
+  facet_wrap(~ new_name, scales = "free_y", ncol = 3) +
+  scale_fill_viridis_d(option = "turbo",
+                       name = "Order") +
+  labs(x = "Sample",
+       y = "Number of individuals") +
+  theme1 +
+  theme(legend.position = "bottom",
+        axis.text.x = element_blank())
+
+dev.off()
+
+### Weights ####
+
+unique(burbot_weights_long2$new_name)
 unique(burbot_weights_long2$class)
 unique(burbot_weights_long2$order)
 unique(burbot_weights_long2$family)
 
-# Drop nematodes, tapeworms, and unknowns
+# Drop unknowns and plant material
 
 burbot_weights_long_trimmed <-
   burbot_weights_long2 |> 
-  filter(taxon != "Unknown" &
-           taxon != "Unknown invertebrate pieces" &
-           taxon != "Unknown fish pieces" &
-           taxon != "Other worm" &
-           taxon != "Worm - tapeworm" &
-           taxon != "Worm - nematode" &
-           taxon != "Unknown Zooplankton")
+  filter(new_name != "Unidentified" &
+           new_name != "Other Worm" &
+           new_name != "Tapeworm" &
+           new_name != "Nematode")
 
-unique(burbot_weights_long_trimmed$taxon)
+unique(burbot_weights_long_trimmed$new_name)
 unique(burbot_weights_long_trimmed$class)
 unique(burbot_weights_long_trimmed$order)
 unique(burbot_weights_long_trimmed$family)
 
-# Make a summary plot by order
+# Make a summary plot
 
-burbot_weights_order <- 
-  burbot_weights_long_trimmed |> 
-  group_by(lake, species.x, sample_ID, order) |> 
-  summarize(weight = sum(weight)) |> 
-  ungroup()
-
-tiff(filename = "Burbot Diet - Biomass by Order.tiff",
-     width = 16.5,
-     height = 12,
+tiff(filename = "Burbot Diet - Weight by Group.tiff",
+     width = 18,
+     height = 15,
      units = "cm",
      res = 300)
-
-ggplot(burbot_weights_order,
-       aes(x = sample_ID,
-           y = weight,
-           fill = order)) +
-  geom_col(colour = "black",
-           linewidth = 0.2) +
-  ggtitle(label = "L378 Burbot - 2025") +
-  labs(x = "Sample",
-       y = "Weight (g)") +
-  scale_fill_viridis_d(option = "turbo",
-                       name = "Order") +
-  scale_y_continuous(expand = c(0, 0.05)) +
-  theme1 +
-  theme(axis.text.x = element_blank())
-
-dev.off()
-
-# Plot by name as well
 
 ggplot(burbot_weights_long_trimmed,
        aes(x = sample_ID,
            y = weight,
            fill = new_name)) +
+  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
   geom_col(colour = "black",
+           width = 0.75,
            linewidth = 0.2) +
-  ggtitle(label = "L378 Burbot - 2025") +
   labs(x = "Sample",
        y = "Weight (g)") +
   scale_fill_viridis_d(option = "turbo",
-                       name = "Order") +
-  scale_y_continuous(expand = c(0, 0.05)) +
+                       name = "Group") +
+  scale_y_continuous(expand = c(0, 0.001)) +
+  facet_wrap(~ lake,
+             scales = "free_x") +
   theme1 +
   theme(axis.text.x = element_blank())
+
+dev.off()
+
+# Now, turn the weights data into a heat map
+
+tiff(filename = "Burbot Diet - Weight Heatmap.tiff",
+     width = 18,
+     height = 15,
+     units = "cm",
+     res = 300)
+
+ggplot(burbot_weights_long_trimmed, 
+       aes(x = sample_ID, 
+           y = new_name, 
+           fill = weight)) +
+  geom_tile() +
+  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
+  facet_grid(order ~ ., 
+             scales = "free_y",
+             space = "free_y") +
+  scale_fill_viridis_c(trans = "sqrt",
+                       name = "Weight (g)\nSquare root scale") +
+  labs(x = "Sample",
+       y = "") +
+  theme1 +
+  theme(axis.text.x = element_blank(),
+        strip.text.y = element_text(angle = 0))
+
+dev.off()
