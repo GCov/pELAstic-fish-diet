@@ -197,7 +197,7 @@ WS_counts_class <-
 
 tiff(filename = "WS Diet - Count by Order.tiff",
      width = 18,
-     height = 17,
+     height = 20,
      units = "cm",
      res = 300)
 
@@ -228,8 +228,6 @@ unique(WS_weights_long2$family)
 WS_weights_long_trimmed <-
   WS_weights_long2 |> 
   filter(new_name != "Unidentified" &
-           new_name != "Unidentified Invertebrate Parts" &
-           new_name != "Unidentified Invertebrate" &
            new_name != "Nematode" &
            new_name != "Crustacean")  # other crustacean
 
@@ -240,19 +238,13 @@ unique(WS_weights_long_trimmed$family)
 
 # Make a summary plot by name
 
-WS_weights_name <- 
-  WS_weights_long_trimmed |> 
-  group_by(lake, sample_ID, new_name) |> 
-  summarize(weight = sum(weight)) |> 
-  ungroup()
-
 tiff(filename = "WS Diet - Weight by Group.tiff",
      width = 18,
-     height = 8,
+     height = 10,
      units = "cm",
      res = 300)
 
-ggplot(WS_weights_name,
+ggplot(WS_weights_long_trimmed,
        aes(x = sample_ID,
            y = weight,
            fill = new_name)) +
@@ -269,5 +261,32 @@ ggplot(WS_weights_name,
              scales = "free_x") +
   theme1 +
   theme(axis.text.x = element_blank())
+
+dev.off()
+
+# Now, turn the weights data into a heat map
+
+tiff(filename = "WS Diet - Weight Heatmap.tiff",
+     width = 18,
+     height = 12,
+     units = "cm",
+     res = 300)
+
+ggplot(WS_weights_long_trimmed, 
+       aes(x = sample_ID, 
+           y = new_name, 
+           fill = weight)) +
+  geom_tile() +
+  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
+  facet_grid(order ~ ., 
+             scales = "free_y",
+             space = "free_y") +
+  scale_fill_viridis_c(trans = "sqrt",
+                       name = "Weight (g)\nSquare root scale") +
+  labs(x = "Sample",
+       y = "") +
+  theme1 +
+  theme(axis.text.x = element_blank(),
+        strip.text.y = element_text(angle = 0))
 
 dev.off()
