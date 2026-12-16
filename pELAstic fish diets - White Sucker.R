@@ -290,3 +290,4 @@ ggplot(WS_weights_long_trimmed,
         strip.text.y = element_text(angle = 0))
 
 dev.off()
+

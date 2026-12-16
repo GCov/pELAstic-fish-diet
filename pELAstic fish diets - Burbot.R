@@ -243,7 +243,7 @@ ggplot(burbot_weights_long_trimmed,
        aes(x = sample_ID,
            y = weight,
            fill = new_name)) +
-  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
+  ggtitle(label = "L378 Burbot - 2025\nMass Data") +
   geom_col(colour = "black",
            width = 0.75,
            linewidth = 0.2) +
@@ -272,7 +272,7 @@ ggplot(burbot_weights_long_trimmed,
            y = new_name, 
            fill = weight)) +
   geom_tile() +
-  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
+  ggtitle(label = "L378 Burbot - 2025\nMass Data") +
   facet_grid(order ~ ., 
              scales = "free_y",
              space = "free_y") +
