@@ -255,10 +255,21 @@ unique(LT_weights_long2$class)
 unique(LT_weights_long2$order)
 unique(LT_weights_long2$family)
 
+# Combine 'Unknown fish' and 'Other Fish'
+
+LT_weights_long3 <-
+  LT_weights_long2 |> 
+  mutate(new_name = new_name |> 
+           replace_values("Other Fish" ~ "Unknown fish")) |> 
+  group_by(lake, sampling_date, year, month, period, species.x, sample_ID, 
+           PIT, new_name, class, order, family) |> 
+  summarize(weight = sum(weight)) |> 
+  ungroup()
+
 # Drop unknowns and plant material
 
 LT_weights_long_trimmed <-
-  LT_weights_long2 |> 
+  LT_weights_long3 |> 
   filter(new_name != "Unidentified" &
            new_name != "Unidentified Invertebrate Parts" &
            new_name != "Nematode")
@@ -272,7 +283,7 @@ unique(LT_weights_long_trimmed$family)
 
 tiff(filename = "LT Diet - Weight by Group.tiff",
      width = 18,
-     height = 10,
+     height = 18,
      units = "cm",
      res = 300)
 
@@ -289,9 +300,11 @@ ggplot(LT_weights_long_trimmed,
   scale_fill_viridis_d(option = "turbo",
                        name = "Group") +
   scale_y_continuous(expand = c(0, 0.001)) +
-  facet_grid(year ~ lake,
-             scale = "free_x") +
-  theme1
+  facet_wrap(~ year + lake,
+             scale = "free_x",
+             ncol = 3) +
+  theme1 +
+  theme(axis.text.x = element_blank())
 
 dev.off()
 
@@ -299,7 +312,7 @@ dev.off()
 
 tiff(filename = "LT Diet - Weight Heatmap.tiff",
      width = 18,
-     height = 12,
+     height = 20,
      units = "cm",
      res = 300)
 
@@ -308,17 +321,19 @@ ggplot(LT_weights_long_trimmed,
            y = new_name, 
            fill = weight)) +
   geom_tile() +
-  ggtitle(label = "L378 White Sucker - 2025\nMass Data") +
-  facet_grid(order ~ ., 
-             scales = "free_y",
+  ggtitle(label = "Lake Trout\nMass Data") +
+  facet_grid(order + lake ~ year, 
+             scales = "free",
              space = "free_y") +
   scale_fill_viridis_c(trans = "sqrt",
                        name = "Weight (g)\nSquare root scale") +
   labs(x = "Sample",
        y = "") +
   theme1 +
-  theme(axis.text.x = element_blank(),
-        strip.text.y = element_text(angle = 0))
+  theme(strip.text.y = element_text(angle = 0),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        panel.spacing = unit(0.3, "lines"),
+        legend.position = "bottom")
 
 dev.off()
-
